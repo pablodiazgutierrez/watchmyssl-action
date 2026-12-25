@@ -1,0 +1,21 @@
+name: WatchMySSL certificate expiry
+description: Verify a website's TLS certificate and fail when renewal is due
+author: WatchMySSL
+branding:
+  icon: shield
+  color: purple
+inputs:
+  domain:
+    description: Website hostname you manage, without scheme or path
+    required: true
+  days:
+    description: Fail when fewer than this many complete days remain
+    default: '14'
+outputs:
+  days-left:
+    description: Complete days until certificate expiry
+  expires:
+    description: UTC certificate expiry in ISO 8601 format
+runs:
+  using: node24
+  main: index.js
